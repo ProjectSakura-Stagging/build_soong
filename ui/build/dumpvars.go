@@ -409,9 +409,4 @@ func runMakeProductConfig(ctx Context, config Config) {
 	if !config.incrementalBuildActionsSetInEnv && makeVars["RELEASE_SOONG_INCREMENTAL_ANALYSIS"] == "true" {
 		config.incrementalBuildActions = true
 	}
-
-	// Print the banner like make did
-	if !env.IsEnvTrue("ANDROID_QUIET_BUILD") {
-		fmt.Fprintln(ctx.Writer, Banner(config, makeVars))
-	}
 }
